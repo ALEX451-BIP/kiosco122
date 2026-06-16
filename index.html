@@ -11,7 +11,6 @@
         * { margin:0; padding:0; box-sizing:border-box; }
 
         body {
-            /* Light mode palette — deep forest green + amber gold */
             --bg-page: #f0f2ee;
             --surface: #ffffff;
             --surface2: #f7f8f5;
@@ -40,7 +39,6 @@
             transition: background 0.3s, color 0.3s;
         }
 
-        /* ── DARK MODE ─────────────────────────────── */
         body.dark {
             --bg-page: #080f0a;
             --surface: #111a13;
@@ -57,12 +55,10 @@
             --shadow-lg: 0 8px 40px rgba(0,0,0,0.6);
         }
 
-        /* ── SCROLLBAR ─────────────────────────────── */
         ::-webkit-scrollbar { width:5px; height:5px; }
         ::-webkit-scrollbar-track { background:transparent; }
         ::-webkit-scrollbar-thumb { background:var(--border-strong); border-radius:99px; }
 
-        /* ── APP WRAPPER ────────────────────────────── */
         .app-container {
             max-width: 1440px;
             margin: 0 auto;
@@ -71,7 +67,6 @@
             box-shadow: var(--shadow-lg);
         }
 
-        /* ── TOP BAR ────────────────────────────────── */
         .top-bar {
             background: var(--primary);
             padding: 0 24px;
@@ -85,7 +80,6 @@
             top: 0;
             z-index: 100;
             min-height: 58px;
-            /* subtle noise texture */
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
                               linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
         }
@@ -172,7 +166,6 @@
         }
         .alerta-badge:hover { filter: brightness(1.15); transform: scale(1.05); }
 
-        /* ── TABS ──────────────────────────────────── */
         .tabs-wrapper {
             display: flex;
             overflow-x: auto;
@@ -215,18 +208,15 @@
             border-radius: 2px 2px 0 0;
         }
 
-        /* ── TAB CONTENT ───────────────────────────── */
         .tab-content { display: none; padding: 24px; animation: fadeIn 0.22s ease; }
         .tab-content.active { display: block; }
         @keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
 
-        /* ── VENTAS LAYOUT ─────────────────────────── */
         .ventas-layout { display: flex; gap: 20px; flex-wrap: wrap; }
         .products-section { flex: 2; min-width: 260px; }
         .cart-section { flex: 1.2; min-width: 280px; }
         @media (max-width:800px) { .ventas-layout { flex-direction: column; } .cart-section { order: 2; } }
 
-        /* ── SEARCH BAR ────────────────────────────── */
         .search-bar { display: flex; gap: 8px; margin-bottom: 14px; }
         .search-bar input {
             flex: 1;
@@ -245,7 +235,6 @@
             box-shadow: 0 0 0 3px rgba(15,59,44,0.1);
         }
 
-        /* ── CATEGORY CHIPS ────────────────────────── */
         .category-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
         .category-chip {
             background: var(--surface2);
@@ -266,7 +255,6 @@
             box-shadow: 0 2px 8px rgba(15,59,44,0.25);
         }
 
-        /* ── PRODUCT GRID ──────────────────────────── */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(130px,1fr));
@@ -336,7 +324,6 @@
         }
         body.dark .stock-critical { background: #2a1212; }
 
-        /* ── CART PANEL ────────────────────────────── */
         .cart-panel {
             background: var(--surface);
             border: 1.5px solid var(--border);
@@ -398,7 +385,6 @@
         body.dark .total-amount { color: var(--accent); }
         .cart-actions-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 
-        /* ── BUTTONS ────────────────────────────────── */
         .btn {
             border: none;
             padding: 8px 16px;
@@ -433,7 +419,6 @@
         .btn-success { background: var(--success); color: white; }
         .btn-success:hover { filter: brightness(1.1); }
 
-        /* ── QUICK SCAN ────────────────────────────── */
         .quick-buttons { display: flex; gap: 8px; overflow-x: auto; margin: 14px 0; }
         .quick-scan-container { display: flex; flex-direction: column; gap: 20px; }
         .quick-camera-preview {
@@ -471,7 +456,6 @@
             font-weight: 700;
         }
 
-        /* ── MODAL ─────────────────────────────────── */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0;
@@ -522,7 +506,6 @@
             box-shadow: 0 0 0 3px rgba(15,59,44,0.1);
         }
 
-        /* ── DATA TABLE ────────────────────────────── */
         .data-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; background: var(--surface); }
         .data-table th, .data-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
         .data-table th {
@@ -538,7 +521,6 @@
         .data-table tbody tr:hover { background: var(--surface2); }
         .table-responsive { overflow-x: auto; border-radius: var(--radius-sm); border: 1.5px solid var(--border); }
 
-        /* ── TOAST ─────────────────────────────────── */
         .toast-msg {
             position: fixed;
             bottom: 84px;
@@ -558,7 +540,6 @@
             white-space: nowrap;
         }
 
-        /* ── BOTTOM BAR ────────────────────────────── */
         .bottom-bar {
             position: fixed;
             bottom: 0; left: 0; right: 0;
@@ -580,14 +561,12 @@
             .bottom-bar .btn { font-size: 1.1rem; padding: 8px 12px; }
         }
 
-        /* ── PRINT ─────────────────────────────────── */
         @media print {
             body * { visibility: hidden; }
             .print-ticket, .print-ticket * { visibility: visible; }
             .print-ticket { position: absolute; left: 0; top: 0; width: 280px; padding: 10px; font-family: monospace; }
         }
 
-        /* ── CONTABILIDAD / CARD STATS ─────────────── */
         .contabilidad-dashboard { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
         .card-stats {
             background: var(--surface);
@@ -627,7 +606,6 @@
         }
         body.dark .card-stats .number { color: var(--accent); }
 
-        /* ── CHART BOXES ───────────────────────────── */
         .chart-row { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
         .chart-box {
             flex: 1;
@@ -639,7 +617,6 @@
         }
         .gastos-list { max-height: 300px; overflow-y: auto; }
 
-        /* ── TURNOS ────────────────────────────────── */
         .turnos-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
         .turnos-actions { display: flex; gap: 8px; flex-wrap: wrap; }
         .calendario-semanal { display: flex; flex-direction: column; gap: 12px; }
@@ -692,7 +669,6 @@
         .turno-actions { display: flex; gap: 6px; flex-wrap: wrap; }
         .empty-turnos { padding: 20px; text-align: center; color: var(--text-muted); font-style: italic; }
 
-        /* ── KPI CARDS ─────────────────────────────── */
         .stats-kpi-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
@@ -735,7 +711,6 @@
         }
         body.dark .kpi-value { color: var(--accent); }
 
-        /* ── PERIOD SELECTOR ───────────────────────── */
         .period-selector { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
         .period-btn {
             background: var(--surface2);
@@ -752,7 +727,6 @@
         .period-btn:hover { border-color: var(--primary-light); color: var(--text); }
         .period-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-        /* ── CHARTS GRID ───────────────────────────── */
         .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px,1fr)); gap: 18px; margin-top: 18px; }
         .chart-container {
             background: var(--surface);
@@ -772,7 +746,6 @@
             color: var(--text-muted);
         }
 
-        /* ── INSIGHTS BOX ──────────────────────────── */
         #insightsBox {
             background: linear-gradient(135deg, rgba(15,59,44,0.05) 0%, rgba(200,160,60,0.06) 100%);
             border: 1.5px solid var(--border);
@@ -783,12 +756,10 @@
             font-size: 0.88rem;
         }
 
-        /* ── AVISOS ────────────────────────────────── */
         .aviso-item { padding: 10px 14px; margin: 8px 0; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); }
         .aviso-stock { border-left: 4px solid var(--danger); }
         .aviso-vencimiento { border-left: 4px solid var(--warning); }
 
-        /* ── ADMIN SEARCH ──────────────────────────── */
         .admin-search-container { margin-bottom: 18px; position: relative; }
         .admin-search-container input {
             width: 100%;
@@ -818,18 +789,15 @@
             font-size: 1.1rem;
         }
 
-        /* ── CONFIG / MISC ─────────────────────────── */
         .config-group { margin: 14px 0; display: flex; flex-direction: column; gap: 6px; }
         .config-group label { font-weight: 600; font-size: 0.82rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
         hr { margin: 18px 0; border: none; border-top: 1.5px solid var(--border); }
 
-        /* ── SECTION HEADINGS ──────────────────────── */
         h3, h2 {
             font-family: 'Syne', sans-serif;
             letter-spacing: -0.02em;
         }
 
-        /* ── INPUTS GLOBAL ─────────────────────────── */
         input, select, textarea {
             font-family: 'DM Sans', sans-serif;
         }
@@ -848,7 +816,6 @@
             box-shadow: 0 0 0 3px rgba(15,59,44,0.08);
         }
 
-        /* ── HERO BANNER ───────────────────────────── */
         .hero-banner {
             position: relative;
             width: 100%;
@@ -960,7 +927,6 @@
         </div>
         <div class="date-badge" id="fechaActual"></div>
     </div>
-    <!-- ── HERO BANNER ─────────────────────────── -->
     <div class="hero-banner">
         <img
             src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&q=80&auto=format&fit=crop"
@@ -1055,23 +1021,11 @@
         });
         gastos.forEach(g=>{if(!g.categoria)g.categoria="General";});
 
-        // --- INICIALIZACIÓN DEL PIN (AHORA ESPERADA) ---
-        // Si no hay hash, crear con 5050
-        if(!adminPINHash){
-            adminPINHash = await hashPIN('5050');
-            localStorage.setItem('kiosco_pin_hash', adminPINHash);
-            console.log('🔑 PIN de fábrica establecido: 5050');
-        } else {
-            // Migrar si es 0909 o 8888
-            const oldHash0909 = await hashPIN('0909');
-            const oldHash8888 = await hashPIN('8888');
-            if(adminPINHash === oldHash0909 || adminPINHash === oldHash8888){
-                adminPINHash = await hashPIN('5050');
-                localStorage.setItem('kiosco_pin_hash', adminPINHash);
-                toast("PIN de administrador actualizado a 5050", false);
-                console.log('🔑 PIN migrado a 5050');
-            }
-        }
+        // --- PIN FIJO: SIEMPRE 5050 ---
+        const PIN_FIJO = '5050';
+        adminPINHash = await hashPIN(PIN_FIJO);
+        localStorage.setItem('kiosco_pin_hash', adminPINHash);
+        console.log('🔑 PIN de administrador fijo: 5050');
 
         cargarEmpleadosTurnos();
         let savedMode=localStorage.getItem(PREF+'userMode');
@@ -1119,7 +1073,7 @@
     async function renderAdmin(){if(!await ensureAdmin())return;let html=`<div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;"><input id="prodNombre" placeholder="Nombre" style="flex:2; padding:8px; border-radius:2rem;"><input id="prodPrecio" type="number" placeholder="Precio" style="width:100px; border-radius:2rem;"><input id="prodCosto" type="number" placeholder="Costo" style="width:100px; border-radius:2rem;"><input id="prodMargen" type="number" placeholder="% Ganancia" style="width:90px; border-radius:2rem;" step="any" min="0"><button id="calcPrecioBtn" class="btn btn-warning" title="Calcular precio con costo + % ganancia">🧮 Calcular</button><input id="prodStock" type="number" placeholder="Stock" style="width:80px; border-radius:2rem;"><input id="prodEmoji" placeholder="Emoji" value="📦" style="width:70px; border-radius:2rem;"><input id="prodCodigo" placeholder="Código" style="width:100px; border-radius:2rem;"><select id="prodCategoria" style="padding:8px; border-radius:2rem;"></select><select id="prodProv" style="padding:8px; border-radius:2rem;"></select><button id="guardarProdBtn" class="btn btn-primary">Guardar</button><button id="limpiarProdBtn" class="btn btn-outline">Limpiar</button><input type="hidden" id="editProdId"></div><div class="admin-search-container"><input type="text" id="adminSearchInput" placeholder="🔍 Buscar producto por nombre o código... (filtro instantáneo)" autocomplete="off"><button class="search-clear-btn" id="clearAdminSearchBtn" style="right: 12px;">✖</button></div><h3>📦 Inventario</h3><div class="table-responsive"><table class="data-table"><thead><tr><th>Emoji</th><th>Nombre</th><th>Precio</th><th>Stock</th><th>Categoría</th><th>Proveedor</th><th>Código</th><th>Vencimiento</th><th>Acciones</th></tr></thead><tbody id="adminTableBody"></tbody></table></div><hr><h3>🏷️ Categorías</h3><div id="categoriasAdmin"></div>`;document.getElementById("admin").innerHTML=html;let provSelect=document.getElementById("prodProv");let catSelect=document.getElementById("prodCategoria");provSelect.innerHTML=`<option value="">Sin proveedor</option>`+proveedores.map(p=>`<option value="${p.id}">${escapeHtml(p.nombre)}</option>`).join('');catSelect.innerHTML=categorias.map(c=>`<option value="${c.id}">${escapeHtml(c.nombre)}</option>`).join('');const renderTablaConFiltro=()=>{const searchTerm=document.getElementById("adminSearchInput")?.value.toLowerCase()||"";let filtered=productos.filter(p=>p.nombre.toLowerCase().includes(searchTerm)||(p.codigo&&p.codigo.toLowerCase().includes(searchTerm)));let tbody=document.getElementById("adminTableBody");if(!tbody)return;tbody.innerHTML=filtered.map(p=>{let catNombre=categorias.find(c=>c.id==p.categoriaId)?.nombre||'-';let fechaVenc=p.vencimiento?new Date(p.vencimiento).toLocaleDateString():'-';return `<tr><td>${escapeHtml(p.emoji||'📦')}</td><td>${escapeHtml(p.nombre)}</td><td>$${p.precio}</td><td>${p.stock}</td><td>${escapeHtml(catNombre)}</td><td>${escapeHtml(proveedores.find(pr=>pr.id===p.proveedorId)?.nombre||'-')}</td><td>${escapeHtml(p.codigo||'-')}</td><td>${fechaVenc}</td><td><button class="btn btn-outline" onclick="editarProductoModal(${p.id})">✏️</button> <button class="btn btn-outline" onclick="eliminarProducto(${p.id})">❌</button></td></tr>`;}).join('');if(filtered.length===0&&searchTerm)tbody.innerHTML=`<tr><td colspan="9" style="text-align:center;">🔍 No se encontraron productos con "${escapeHtml(searchTerm)}"</td></tr>`;};window.cargarTablaAdmin=renderTablaConFiltro;const searchInput=document.getElementById("adminSearchInput");const clearBtn=document.getElementById("clearAdminSearchBtn");if(searchInput){searchInput.addEventListener("input",()=>renderTablaConFiltro());}if(clearBtn){clearBtn.addEventListener("click",()=>{if(searchInput)searchInput.value="";renderTablaConFiltro();});}window.editarProductoModal=(id)=>{let p=productos.find(pr=>pr.id===id);if(!p)return;const modal=document.createElement('div');modal.className='modal-overlay';modal.innerHTML=`<div class="modal-card"><h3>✏️ Editar producto</h3><input id="editNombre" placeholder="Nombre" value="${escapeHtml(p.nombre)}"><input id="editPrecio" type="number" placeholder="Precio" value="${p.precio}"><input id="editCosto" type="number" placeholder="Costo" value="${p.costo||0}"><div style="display:flex; gap:8px;"><input id="editMargen" type="number" placeholder="% Ganancia" style="flex:1;" step="any" min="0"><button id="calcEditPrecioBtn" class="btn btn-warning">🧮 Calcular precio</button></div><input id="editStock" type="number" placeholder="Stock" value="${p.stock}"><input id="editEmoji" placeholder="Emoji" value="${escapeHtml(p.emoji||'📦')}"><input id="editCodigo" placeholder="Código" value="${escapeHtml(p.codigo||'')}"><input id="editVencimiento" type="date" value="${p.vencimiento||''}"><select id="editCategoria">${categorias.map(c=>`<option value="${c.id}" ${p.categoriaId==c.id?'selected':''}>${escapeHtml(c.nombre)}</option>`).join('')}</select><select id="editProveedor"><option value="">Sin proveedor</option>${proveedores.map(pr=>`<option value="${pr.id}" ${p.proveedorId==pr.id?'selected':''}>${escapeHtml(pr.nombre)}</option>`).join('')}</select><div style="display:flex; gap:12px; margin-top:16px;"><button id="guardarEditBtn" class="btn btn-primary">Guardar</button><button id="cancelEditBtn" class="btn btn-outline">Cancelar</button></div></div>`;document.body.appendChild(modal);document.getElementById("calcEditPrecioBtn").addEventListener("click",()=>{const costo=parseFloat(document.getElementById("editCosto").value);const margen=parseFloat(document.getElementById("editMargen").value);if(isNaN(costo)||costo<=0){toast("Costo válido",true);return;}if(isNaN(margen)||margen<0){toast("Porcentaje válido",true);return;}const precioCalc=calcularPrecioDesdeMargen(costo,margen);document.getElementById("editPrecio").value=precioCalc.toFixed(2);toast(`✅ Precio: $${precioCalc.toFixed(2)}`);});document.getElementById("guardarEditBtn").onclick=()=>{p.nombre=document.getElementById("editNombre").value.trim();p.precio=parseFloat(document.getElementById("editPrecio").value);p.costo=parseFloat(document.getElementById("editCosto").value)||0;p.stock=parseInt(document.getElementById("editStock").value);p.emoji=document.getElementById("editEmoji").value.trim()||"📦";p.codigo=document.getElementById("editCodigo").value.trim();p.vencimiento=document.getElementById("editVencimiento").value||null;p.categoriaId=parseInt(document.getElementById("editCategoria").value);p.proveedorId=parseInt(document.getElementById("editProveedor").value)||null;if(isNaN(p.precio)||isNaN(p.stock)){toast("Precio y stock deben ser números",true);return;}saveAll();renderTablaConFiltro();if(document.getElementById("ventas").classList.contains("active"))renderVentas();toast("Producto actualizado");modal.remove();};document.getElementById("cancelEditBtn").onclick=()=>modal.remove();};window.eliminarProducto=(id)=>{if(confirm("¿Eliminar producto?")){carrito=carrito.filter(i=>i.id!==id);productos=productos.filter(p=>p.id!==id);saveAll();renderTablaConFiltro();if(document.getElementById("ventas").classList.contains("active"))renderVentas();toast("Producto eliminado");}};document.getElementById("calcPrecioBtn").addEventListener("click",()=>{const costo=parseFloat(document.getElementById("prodCosto").value);const margen=parseFloat(document.getElementById("prodMargen").value);if(isNaN(costo)||costo<=0){toast("Ingrese costo válido",true);return;}if(isNaN(margen)||margen<0){toast("Porcentaje válido",true);return;}const precioCalc=calcularPrecioDesdeMargen(costo,margen);document.getElementById("prodPrecio").value=precioCalc.toFixed(2);toast(`✅ Precio: $${precioCalc.toFixed(2)}`);});document.getElementById("guardarProdBtn").onclick=()=>{let nombre=document.getElementById("prodNombre").value.trim();let precio=parseFloat(document.getElementById("prodPrecio").value);let costo=parseFloat(document.getElementById("prodCosto").value)||0;let stock=parseInt(document.getElementById("prodStock").value);let emoji=document.getElementById("prodEmoji").value.trim()||"📦";let codigo=document.getElementById("prodCodigo").value.trim();let provId=parseInt(document.getElementById("prodProv").value)||null;let catId=parseInt(document.getElementById("prodCategoria").value)||(categorias.length?categorias[0].id:null);let editId=document.getElementById("editProdId").value;if(!nombre||isNaN(precio)||isNaN(stock)){toast("Complete campos",true);return;}if(editId){let idx=productos.findIndex(p=>p.id==editId);if(idx!==-1)productos[idx]={...productos[idx],nombre,precio,costo,stock,emoji,proveedorId:provId,categoriaId:catId,codigo,vencimiento:null};toast("Producto actualizado");}else{let newId=Date.now();productos.push({id:newId,nombre,precio,costo,stock,emoji,proveedorId:provId,categoriaId:catId,codigo,ventasTotales:0,vencimiento:null});toast("Producto agregado");}saveAll();renderTablaConFiltro();if(document.getElementById("ventas").classList.contains("active"))renderVentas();document.getElementById("editProdId").value="";document.getElementById("prodNombre").value="";document.getElementById("prodPrecio").value="";document.getElementById("prodCosto").value="";document.getElementById("prodMargen").value="";document.getElementById("prodStock").value="";document.getElementById("prodEmoji").value="📦";document.getElementById("prodCodigo").value="";};document.getElementById("limpiarProdBtn").onclick=()=>{document.getElementById("prodNombre").value="";document.getElementById("prodPrecio").value="";document.getElementById("prodCosto").value="";document.getElementById("prodMargen").value="";document.getElementById("prodStock").value="";document.getElementById("prodEmoji").value="📦";document.getElementById("prodCodigo").value="";document.getElementById("prodProv").value="";document.getElementById("prodCategoria").value="";document.getElementById("editProdId").value="";};renderTablaConFiltro();renderCategoriasAdmin();}
     function renderCategoriasAdmin(){let div=document.getElementById("categoriasAdmin");if(!div)return;div.innerHTML=`<div style="display:flex; gap:8px; margin-bottom:10px;"><input id="nuevaCategoria" placeholder="Nueva categoría"><button id="addCategoriaBtn" class="btn btn-primary">+ Agregar</button></div><ul>${categorias.map(c=>`<li>${escapeHtml(c.nombre)} <button class="btn btn-outline" onclick="eliminarCategoria(${c.id})">Eliminar</button></li>`).join('')}</ul>`;document.getElementById("addCategoriaBtn")?.addEventListener("click",()=>{let nombre=document.getElementById("nuevaCategoria").value.trim();if(nombre&&!categorias.find(c=>c.nombre===nombre)){categorias.push({id:Date.now(),nombre});saveAll();renderCategoriasAdmin();if(document.getElementById("admin").classList.contains("active"))renderAdmin();if(document.getElementById("ventas").classList.contains("active"))renderVentas();toast("Categoría agregada");}else toast("Nombre inválido o duplicado",true);});}
     window.eliminarCategoria=(id)=>{if(confirm("Eliminar categoría?")){categorias=categorias.filter(c=>c.id!==id);productos.forEach(p=>{if(p.categoriaId==id)p.categoriaId=null;});saveAll();renderCategoriasAdmin();if(document.getElementById("admin").classList.contains("active"))renderAdmin();if(document.getElementById("ventas").classList.contains("active"))renderVentas();toast("Categoría eliminada");}};
-    function showConfig(){const modal=document.createElement('div');modal.className='modal-overlay';modal.innerHTML=`<div class="modal-card"><h2>⚙️ Configuración General</h2><input id="confNombre" placeholder="Nombre negocio" value="${escapeHtml(negocio.nombre)}"><input id="confWhats" placeholder="WhatsApp número" value="${escapeHtml(config.whatsappNumber)}"><textarea id="confMsg" rows="2" placeholder="Mensaje plantilla">${escapeHtml(config.whatsappMessage)}</textarea><div class="config-group"><label>📦 Umbral de stock bajo (unidades)</label><input id="confStock" type="number" value="${config.lowStockThreshold}" placeholder="Stock mínimo"></div><div class="config-group"><label>⏰ Días de anticipación para alerta de vencimiento</label><input id="confVencimiento" type="number" value="${config.vencimientoAlertDays}" placeholder="Días antes para avisar"></div><label><input type="checkbox" id="confSonido" ${config.sonidoVenta?'checked':''}> Sonido venta</label><hr><h4>🔐 Cambiar PIN de Administrador</h4><input type="password" id="newPin" placeholder="Nuevo PIN (mínimo 4 caracteres)"><input type="password" id="confirmPin" placeholder="Confirmar PIN"><button id="changePinBtn" class="btn btn-primary">Cambiar PIN</button><div style="display:flex; gap:12px; margin-top:16px;"><button id="saveConfBtn" class="btn btn-primary">Guardar Configuración</button><button id="closeConfBtn" class="btn btn-outline">Cerrar</button></div></div>`;document.body.appendChild(modal);document.getElementById("changePinBtn").onclick=async()=>{const newPin=document.getElementById("newPin").value;const confirmPin=document.getElementById("confirmPin").value;if(newPin!==confirmPin){toast("Los PIN no coinciden",true);return;}if(newPin.length<4){toast("El PIN debe tener al menos 4 caracteres",true);return;}const success=await cambiarAdminPIN(newPin);if(success){toast("PIN de administrador actualizado correctamente");document.getElementById("newPin").value="";document.getElementById("confirmPin").value="";}};document.getElementById("saveConfBtn").onclick=()=>{negocio.nombre=document.getElementById("confNombre").value;config.whatsappNumber=document.getElementById("confWhats").value;config.whatsappMessage=document.getElementById("confMsg").value;config.lowStockThreshold=parseInt(document.getElementById("confStock").value)||3;config.vencimientoAlertDays=parseInt(document.getElementById("confVencimiento").value)||7; config.sonidoVenta=document.getElementById("confSonido").checked;saveAll();actualizarHeader();actualizarContadorAvisos();toast("Configuración guardada");modal.remove();};document.getElementById("closeConfBtn").onclick=()=>modal.remove();}
+    function showConfig(){const modal=document.createElement('div');modal.className='modal-overlay';modal.innerHTML=`<div class="modal-card"><h2>⚙️ Configuración General</h2><input id="confNombre" placeholder="Nombre negocio" value="${escapeHtml(negocio.nombre)}"><input id="confWhats" placeholder="WhatsApp número" value="${escapeHtml(config.whatsappNumber)}"><textarea id="confMsg" rows="2" placeholder="Mensaje plantilla">${escapeHtml(config.whatsappMessage)}</textarea><div class="config-group"><label>📦 Umbral de stock bajo (unidades)</label><input id="confStock" type="number" value="${config.lowStockThreshold}" placeholder="Stock mínimo"></div><div class="config-group"><label>⏰ Días de anticipación para alerta de vencimiento</label><input id="confVencimiento" type="number" value="${config.vencimientoAlertDays}" placeholder="Días antes para avisar"></div><label><input type="checkbox" id="confSonido" ${config.sonidoVenta?'checked':''}> Sonido venta</label><hr><h4>🔐 Cambiar PIN de Administrador</h4><input type="password" id="newPin" placeholder="Nuevo PIN (mínimo 4 caracteres)"><input type="password" id="confirmPin" placeholder="Confirmar PIN"><button id="changePinBtn" class="btn btn-primary">Cambiar PIN</button><div style="display:flex; gap:12px; margin-top:16px;"><button id="saveConfBtn" class="btn btn-primary">Guardar Configuración</button><button id="closeConfBtn" class="btn btn-outline">Cerrar</button></div></div>`;document.body.appendChild(modal);document.getElementById("changePinBtn").onclick=async()=>{toast("El PIN es fijo 5050 y no se puede cambiar", true);};document.getElementById("saveConfBtn").onclick=()=>{negocio.nombre=document.getElementById("confNombre").value;config.whatsappNumber=document.getElementById("confWhats").value;config.whatsappMessage=document.getElementById("confMsg").value;config.lowStockThreshold=parseInt(document.getElementById("confStock").value)||3;config.vencimientoAlertDays=parseInt(document.getElementById("confVencimiento").value)||7; config.sonidoVenta=document.getElementById("confSonido").checked;saveAll();actualizarHeader();actualizarContadorAvisos();toast("Configuración guardada");modal.remove();};document.getElementById("closeConfBtn").onclick=()=>modal.remove();}
     function renderCaja(){let cont=document.getElementById("caja");cont.innerHTML=`<div id="cajaDinamica"></div>`;actualizarCajaUI();}
     function actualizarCajaUI(){let cont=document.getElementById("cajaDinamica");if(!cont)return;let saldoActual=calcularSaldoCaja();if(!caja.apertura){cont.innerHTML=`<div class="cart-panel"><h3>Apertura de Caja</h3><input id="montoApertura" type="number" placeholder="Monto inicial" style="width:100%; margin-bottom:10px; padding:8px; border-radius:2rem;"><button id="abrirCajaBtn" class="btn btn-primary">Abrir Caja</button></div>`;document.getElementById("abrirCajaBtn")?.addEventListener("click",()=>{let monto=parseFloat(document.getElementById("montoApertura").value)||0;caja.apertura=new Date().toISOString();caja.montoApertura=monto;caja.movimientos=[];saveAll();actualizarCajaUI();actualizarHeader();toast("Caja abierta");});}else{cont.innerHTML=`<div class="cart-panel"><h3>Caja Abierta</h3><p>Inicio: ${new Date(caja.apertura).toLocaleString()}<br>Monto inicial: $${caja.montoApertura}<br>Monto actual: <strong>$${saldoActual}</strong></p><button id="agregarMovBtn" class="btn btn-primary">➕ Movimiento</button><button id="cerrarCajaBtn" class="btn btn-danger">🔒 Cerrar Caja</button></div><h3>Movimientos</h3><div class="table-responsive"><table class="data-table"><thead><tr><th>Hora</th><th>Tipo</th><th>Monto</th><th>Descripción</th></tr></thead><tbody>${caja.movimientos.slice().reverse().map(m=>`<tr><td>${new Date(m.fecha).toLocaleTimeString()}</td><td>${m.tipo==='ingreso'?'Ingreso':'Retiro'}</td><td>$${m.monto}</td><td>${escapeHtml(m.descripcion)}</td></tr>`).join('')}</tbody></table></div>`;document.getElementById("agregarMovBtn")?.addEventListener("click",()=>{const modal=document.createElement('div');modal.className='modal-overlay';modal.innerHTML=`<div class="modal-card"><h3>Nuevo movimiento</h3><select id="movTipo"><option value="ingreso">Ingreso</option><option value="retiro">Retiro</option></select><input type="number" id="movMonto" placeholder="Monto"><input type="text" id="movDesc" placeholder="Descripción"><div style="display:flex; gap:12px; margin-top:16px;"><button id="guardarMovBtn" class="btn btn-primary">Guardar</button><button id="cancelMovBtn" class="btn btn-outline">Cancelar</button></div></div>`;document.body.appendChild(modal);document.getElementById("guardarMovBtn").onclick=()=>{let tipo=document.getElementById("movTipo").value;let monto=parseFloat(document.getElementById("movMonto").value);let desc=document.getElementById("movDesc").value;if(isNaN(monto)||monto<=0){toast("Monto inválido",true);return;}caja.movimientos.push({fecha:new Date().toISOString(),tipo,monto,descripcion:desc});saveAll();actualizarCajaUI();actualizarHeader();toast("Movimiento registrado");modal.remove();};document.getElementById("cancelMovBtn").onclick=()=>modal.remove();});document.getElementById("cerrarCajaBtn")?.addEventListener("click",async()=>{if(!await ensureAdmin())return;if(confirm("¿Cerrar caja?")){caja.apertura=null;saveAll();actualizarCajaUI();actualizarHeader();toast("Caja cerrada");}});}}
 
@@ -1269,13 +1223,12 @@
     window.editarProveedor=editarProveedor;
 </script>
 
-<!-- Firebase SDK + Sincronización en tiempo real (usando tu nueva base de datos) -->
+<!-- Firebase SDK + Sincronización en tiempo real (USANDO onValue para escuchar cambios) -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
-    import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-database.js";
+    import { getDatabase, ref, set, get, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-database.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
 
-    // Tu configuración de Firebase
     const firebaseConfig = {
         apiKey: "AIzaSyAuMFyUXDeio_giOmBxcCWnoL5qfdvsyfI",
         authDomain: "yorgis-6953c.firebaseapp.com",
@@ -1291,49 +1244,88 @@
     const db = getDatabase(app);
     const dataRef = ref(db, 'kioscoProData');
 
-    // Esperamos a que las variables globales estén listas y reemplazamos saveAll y loadAll sin eliminar la lógica original
+    // Bandera para evitar bucles
+    let updatingFromFirebase = false;
+
+    // Función para guardar en Firebase sin disparar el listener
+    function pushToFirebase() {
+        if (updatingFromFirebase) return;
+        const allData = {
+            productos, ventas, turnosCaja, gastos, proveedores, caja, negocio, config, categorias, empleados, turnos,
+            timestamp: serverTimestamp()
+        };
+        set(dataRef, allData).catch(err => console.error("Error Firebase:", err));
+    }
+
+    // Sobrescribir saveAll para que también suba a Firebase
+    const originalSaveAll = window.saveAll;
+    window.saveAll = function() {
+        originalSaveAll();
+        pushToFirebase();
+    };
+
+    // Escuchar cambios en tiempo real
+    onValue(dataRef, (snapshot) => {
+        if (!snapshot.exists()) return;
+        const fbData = snapshot.val();
+        // Evitar procesar si nosotros mismos subimos los datos
+        if (updatingFromFirebase) return;
+        updatingFromFirebase = true;
+
+        let changed = false;
+        if (fbData.productos) { Object.assign(productos, fbData.productos); changed = true; }
+        if (fbData.ventas) { Object.assign(ventas, fbData.ventas); changed = true; }
+        if (fbData.turnosCaja) { Object.assign(turnosCaja, fbData.turnosCaja); changed = true; }
+        if (fbData.gastos) { Object.assign(gastos, fbData.gastos); changed = true; }
+        if (fbData.proveedores) { Object.assign(proveedores, fbData.proveedores); changed = true; }
+        if (fbData.caja) { Object.assign(caja, fbData.caja); changed = true; }
+        if (fbData.negocio) { Object.assign(negocio, fbData.negocio); changed = true; }
+        if (fbData.config) { Object.assign(config, fbData.config); changed = true; }
+        if (fbData.categorias) { Object.assign(categorias, fbData.categorias); changed = true; }
+        if (fbData.empleados) { Object.assign(empleados, fbData.empleados); changed = true; }
+        if (fbData.turnos) { Object.assign(turnos, fbData.turnos); changed = true; }
+
+        if (changed) {
+            // Guardar en localStorage para persistencia local
+            originalSaveAll(); 
+            // Refrescar la interfaz sin recargar
+            refreshCurrentTab();
+            actualizarHeader();
+            actualizarContadorAvisos();
+            toast("🔄 Datos sincronizados desde la nube");
+        }
+
+        updatingFromFirebase = false;
+    }, (error) => {
+        console.warn("Firebase onValue error:", error);
+        updatingFromFirebase = false;
+    });
+
+    // Carga inicial desde Firebase (si hay datos, se fusionan)
     window.addEventListener('load', () => {
-        // Guardar referencias originales
-        const originalSaveAll = window.saveAll;
-        const originalLoadAll = window.loadAll;
-
-        // Función para recolectar todos los datos del sistema
-        const collectGlobalData = () => ({
-            productos, ventas, turnosCaja, gastos, proveedores, caja, negocio, config, categorias, empleados, turnos
-        });
-
-        // Sobrescribir saveAll: primero guarda en localStorage, luego en Firebase
-        window.saveAll = function() {
-            originalSaveAll();
-            const allData = collectGlobalData();
-            set(dataRef, allData).catch(err => console.error("Error Firebase:", err));
-        };
-
-        // Sobrescribir loadAll: primero carga desde localStorage, luego si hay datos en Firebase más nuevos los fusiona
-        window.loadAll = function() {
-            originalLoadAll();
-            get(dataRef).then(snapshot => {
-                if (snapshot.exists()) {
-                    const fbData = snapshot.val();
-                    let changed = false;
-                    if (fbData.productos && fbData.productos.length) { Object.assign(productos, fbData.productos); changed = true; }
-                    if (fbData.ventas && fbData.ventas.length) { Object.assign(ventas, fbData.ventas); changed = true; }
-                    if (fbData.turnosCaja && fbData.turnosCaja.length) { Object.assign(turnosCaja, fbData.turnosCaja); changed = true; }
-                    if (fbData.gastos && fbData.gastos.length) { Object.assign(gastos, fbData.gastos); changed = true; }
-                    if (fbData.proveedores && fbData.proveedores.length) { Object.assign(proveedores, fbData.proveedores); changed = true; }
-                    if (fbData.caja) { Object.assign(caja, fbData.caja); changed = true; }
-                    if (fbData.negocio) { Object.assign(negocio, fbData.negocio); changed = true; }
-                    if (fbData.config) { Object.assign(config, fbData.config); changed = true; }
-                    if (fbData.categorias && fbData.categorias.length) { Object.assign(categorias, fbData.categorias); changed = true; }
-                    if (fbData.empleados && fbData.empleados.length) { Object.assign(empleados, fbData.empleados); changed = true; }
-                    if (fbData.turnos && fbData.turnos.length) { Object.assign(turnos, fbData.turnos); changed = true; }
-                    if (changed) {
-                        originalSaveAll(); // persistir fusión en localStorage
-                        window.location.reload(); // recargar para reflejar cambios sin conflictos
-                    }
+        get(dataRef).then(snapshot => {
+            if (snapshot.exists()) {
+                const fbData = snapshot.val();
+                let changed = false;
+                if (fbData.productos) { Object.assign(productos, fbData.productos); changed = true; }
+                if (fbData.ventas) { Object.assign(ventas, fbData.ventas); changed = true; }
+                if (fbData.turnosCaja) { Object.assign(turnosCaja, fbData.turnosCaja); changed = true; }
+                if (fbData.gastos) { Object.assign(gastos, fbData.gastos); changed = true; }
+                if (fbData.proveedores) { Object.assign(proveedores, fbData.proveedores); changed = true; }
+                if (fbData.caja) { Object.assign(caja, fbData.caja); changed = true; }
+                if (fbData.negocio) { Object.assign(negocio, fbData.negocio); changed = true; }
+                if (fbData.config) { Object.assign(config, fbData.config); changed = true; }
+                if (fbData.categorias) { Object.assign(categorias, fbData.categorias); changed = true; }
+                if (fbData.empleados) { Object.assign(empleados, fbData.empleados); changed = true; }
+                if (fbData.turnos) { Object.assign(turnos, fbData.turnos); changed = true; }
+                if (changed) {
+                    originalSaveAll();
+                    refreshCurrentTab();
+                    actualizarHeader();
+                    actualizarContadorAvisos();
                 }
-            }).catch(err => console.warn("Firebase read error:", err));
-        };
+            }
+        }).catch(err => console.warn("Firebase read error:", err));
     });
 </script>
 </body>
